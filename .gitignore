@@ -63,3 +63,6 @@ target/
 
 # Env
 .env
+
+# Secrets
+secrets.conf
