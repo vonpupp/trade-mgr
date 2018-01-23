@@ -15,6 +15,7 @@ requirements = [
     'Click>=6.0',
     'click_completion',
     'psutil',
+    'ccxt',
     # TODO: put package requirements here
 ]
 
