@@ -1,0 +1,40 @@
+commands:
+pairs
+fetch
+
+
+$0 pairs bittrex
+xvg-usdt
+btc-usdt
+...
+
+$0 fetch bittrex pair xvg-usdt
+BID: xxx
+ASK: yyy
+---
+--- 1h
+RSI: xxx
+STOCH: xxx
+---
+FIB 30%:
+FIB 50%:
+
+$0 buy bittrex pair xvg-usd limit 0.7
+ERROR:
+The price cannot be greater than the current bid. You would lose money!
+
+$0 bittrex xvg-usdt buy limit 0.07
+
+Order summary:
+XVG: +xxx
+USDT: -yyy
+Rate: zzz
+
+Are you sure [N/y]? y
+ORDER ACCEPTED:
+Order number: XXX
+
+
+$0 sell bittrex pair xvg-usdt limit 0.05
+ERROR:
+The price cannot be lower than the current ask. You would lose money!

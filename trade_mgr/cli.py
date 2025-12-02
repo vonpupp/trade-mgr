@@ -4,7 +4,10 @@
 
 import click
 import click_completion
+from trade_mgr.trade_mgr import TradeManager
+
 click_completion.init()
+tm = None
 
 
 class AliasedGroup(click.Group):
@@ -36,20 +39,25 @@ def main():
 def pairs(exchange):
     """Retrieve pairs"""
     print('Getting pairs for {}'.format(exchange))
+    tm = TradeManager(exchange)
+    tm.get_pairs(exchange)
 
 @main.command()
 @click.argument('exchange')
 def wallets(exchange):
     """Retrieve wallets"""
     print('Getting wallets for {}'.format(exchange))
+    tm = TradeManager(exchange)
+    tm.get_wallets(exchange)
 
 @main.command()
 @click.argument('exchange')
-@click.argument('pair')
-def fetch(exchange, pair):
+@click.argument('pair_id')
+def pair(exchange, pair_id):
     """Retrieve pair information"""
-    print('Getting pair {} from {}'.format(pair, exchange))
-
+    print('Getting pair {} from {}'.format(id, exchange))
+    tm = TradeManager(exchange)
+    tm.get_pair(exchange, pair_id)
 
 if __name__ == "__main__":
     main()
